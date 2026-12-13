@@ -1,0 +1,25 @@
+{
+  "name": "northline/site-base",
+  "description": "Base project for Northline WooCommerce sites",
+  "type": "project",
+  "repositories": [
+    { "type": "vcs", "url": "https://github.com/joseevaldiviai/northliine-theme" },
+    { "type": "composer", "url": "https://wpackagist.org", "only": ["wpackagist-theme/*", "wpackagist-plugin/*"] }
+  ],
+  "require": {
+    "composer/installers": "^2.2",
+    "wpackagist-theme/storefront": "~4.6",
+    "wpackagist-plugin/woocommerce": "*",
+    "northline/storefront-child": "^1.0",
+    "wpackagist-plugin/woocommerce-gateway-stripe": "*"
+  },
+  "extra": {
+    "installer-paths": {
+      "wp-content/themes/{$name}/": ["type:wordpress-theme"],
+      "wp-content/plugins/{$name}/": ["type:wordpress-plugin"]
+    }
+  },
+  "config": {
+    "allow-plugins": { "composer/installers": true }
+  }
+}
